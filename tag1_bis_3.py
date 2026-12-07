@@ -343,23 +343,6 @@ if st.session_state.schritt != "start_setup" and (st.session_state.inventar or s
 
 st.divider()
 
-# ==========================================
-# VORBEREITUNG (DAMIT TAG 3-6 ALLEINE FUNKTIONIERT)
-# ==========================================
-
-if st.session_state.schritt == "start_setup":
-    st.image("cover.jpeg", use_container_width=True)
-    st.subheader("Bevor Tag 3 startet: Was ist bisher passiert?")
-    
-    name_eingabe = st.text_input("1. Wie ist dein Name?", value=st.session_state.name)
-    
-    tag1_wahl = st.radio(
-        "2. Was hast du an Tag 1 gemacht?",
-        [
-            "🪟 (A) Versucht aus dem Fenster zu klettern (du hast eine Wunde)",
-            "🔍 (B) Den Raum erkundet (du bist unverletzt & hast die Taschenlampe)"
-        ]
-    )
     
     if st.button("☀️ Tag 3 starten ➡️", use_container_width=True):
         if name_eingabe.strip() == "":
@@ -382,19 +365,6 @@ if st.session_state.schritt == "start_setup":
 # TAG 3
 # ==========================================
 
-elif st.session_state.schritt == "tag3_start":
-    st.subheader("☀️ ~ TAG 3 BEGINNT ~")
-    st.write("**Was hast du letztes Mal (an Tag 2) gemacht?**")
-    if st.button("🔍 (C) Du hast das Zimmer erkundet", use_container_width=True):
-        st.session_state.q21 = "C"
-        if "Taschenlampe" not in st.session_state.inventar:
-            st.session_state.inventar.append("Taschenlampe")
-        st.session_state.schritt = "tag3_ereignis"
-        st.rerun()
-    if st.button("🛏️ (D) Du hast dich von deiner Verletzung erholt", use_container_width=True):
-        st.session_state.q21 = "D"
-        st.session_state.schritt = "tag3_ereignis"
-        st.rerun()
 
 elif st.session_state.schritt == "tag3_ereignis":
     st.subheader("☀️ ~ TAG 3 BEGINNT ~")
